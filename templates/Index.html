@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NeuroAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1632432234/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js"></script>
+</head>
+<body>
+  <h1>🧠 NeuroAI</h1>
+  <p class="note">Webcam and mouse-based indicators of attention, emotion, and stress (not a diagnosis). Video is processed locally in the browser.</p>
+
+  <div class="buttons">
+    <button id="start">▶ Start Camera</button>
+    <button id="calib">🎯 Calibrate (look straight at the screen with a neutral face)</button>
+    <span id="status">Camera is off</span>
+  </div>
+
+  <div class="video-wrap">
+    <video id="video" playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h3>Attention</h3><div class="big" id="attention">--</div></div>
+    <div class="card"><h3>Emotion (approx)</h3><div class="big" id="emotion">--</div></div>
+    <div class="card"><h3>Stress (camera)</h3><div class="big" id="stressCam">--</div></div>
+    <div class="card"><h3>Stress (mouse)</h3><div class="big" id="stressMouse">--</div></div>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Blink rate</h3><div class="big small" id="blinks">--</div></div>
+    <div class="card"><h3>Head / Gaze</h3><div class="big small" id="headgaze">--</div></div>
+    <div class="card"><h3>Suggestion</h3><div id="tip">Start the camera...</div></div>
+  </div>
+
+  <canvas id="chart" height="90"></canvas>
+
+  <h2>👩‍🏫 Class Mode</h2>
+  <p class="note">Teacher-side aggregate engagement only. Names and video are not saved, and all processing happens locally. Participants must be informed beforehand.</p>
+  <button id="shareBtn">🖥️ Share Meet/Zoom Tab</button>
+  <div class="cards">
+    <div class="card"><h3>Class Attention</h3><div class="big" id="classAvg">--</div></div>
+    <div class="card"><h3>Faces detected</h3><div class="big" id="faceCount">--</div></div>
+    <div class="card"><h3>Class tip</h3><div id="classTip">Share a tab...</div></div>
+  </div>
+  <canvas id="classCanvas" style="width:100%;max-width:960px;border-radius:12px"></canvas>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='class.js') }}"></script>
+</body>
+</html>
